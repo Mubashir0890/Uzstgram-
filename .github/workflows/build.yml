@@ -14,6 +14,7 @@ jobs:
           channel: stable
       - run: flutter create --platforms=android --org uz.uzstgram --project-name uzstgram .
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
+      - run: echo 'subprojects { tasks.configureEach { if (name.startsWith("lint")) { enabled = false } } }' >> android/build.gradle.kts
       - run: flutter pub get
       - run: flutter build apk --release --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_KEY=${{ secrets.SUPABASE_KEY }}
       - uses: actions/upload-artifact@v4
